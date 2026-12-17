@@ -17,6 +17,7 @@ import ShowcaseDeck from "../components/ShowcaseDeck";
 import Accordion from "../components/Accordion";
 import BlogCard from "../components/BlogCard";
 import Nexus from "../components/Nexus";
+import WhatsAppLink from "../components/WhatsAppLink";
 import { posts } from "./posts";
 import {
   hero, promptExamples, stats, diferenciais, processo, automacao,
@@ -54,7 +55,7 @@ export default function Home() {
       <div className="wrap">
         <div className="stats-row">
           {stats.map((s) => (
-            <StatCounter key={s.label} n={s.n} prefix={s.prefix} suffix={s.suffix} label={s.label} />
+            <StatCounter key={s.label} n={(s as any).n} prefix={(s as any).prefix} suffix={(s as any).suffix} text={(s as any).text} label={s.label} />
           ))}
         </div>
       </div>
@@ -140,9 +141,9 @@ export default function Home() {
               </div>
             </div>
             <div className="compare-highlights">
-              {automacao.compare.highlights.map((h) => (
+              {automacao.compare.highlights.map((h: any) => (
                 <div key={h.label} className="hl">
-                  <b>{h.n}</b>
+                  <b>{h.text || h.n}</b>
                   <span>{h.label}</span>
                 </div>
               ))}
@@ -185,8 +186,8 @@ export default function Home() {
         <ScrollGallery items={portfolio.items} />
         <div className="wrap">
           <div className="deck-mini">
-            {portfolio.mini.map((m) => (
-              <StatCounter key={m.label} n={m.n} prefix={m.prefix} suffix={m.suffix} label={m.label} />
+            {portfolio.mini.map((m: any) => (
+              <StatCounter key={m.label} n={m.n} prefix={m.prefix} suffix={m.suffix} text={m.text} label={m.label} />
             ))}
           </div>
         </div>

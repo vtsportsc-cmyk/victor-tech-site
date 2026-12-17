@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { whatsappHref } from "../app/content";
+import { trackWhatsAppClick } from "../lib/analytics";
 
 // Caixa de prompt que "digita" exemplos em loop — espírito Launchpad.
 export default function PromptBox({ examples }: { examples: string[] }) {

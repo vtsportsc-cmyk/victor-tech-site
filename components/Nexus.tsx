@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { whatsappHref, person } from "../app/content";
+import { trackWhatsAppClick } from "../lib/analytics";
 
 // N.E.X.U.S. — assistente flutuante (mock front-end) + atalho WhatsApp.
 export default function Nexus() {

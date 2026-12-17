@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 // Seção 2 — carrossel editorial (estilo Hotmart Launchpad): cards com palavra
 // gigante + visual + labels + rodapé, deslizando na horizontal em 3D no scroll.
+// Se??o 2 ? carrossel editorial: exemplos de tipos de entrega (n?o s?o clientes).
 const CARDS = [
-  { bg: "cream", eyebrow: "Estética & Saúde", center: "CLÍNICA GLOW", right: "AGENDAR", word: "GLOW", a: "tratamentos", b: "agendar", cap: "Landing page que lota a agenda", kind: "Landing de alta conversão" },
-  { bg: "dark", eyebrow: "Advocacia", center: "ESCRITÓRIO LEX", right: "CONTATO", word: "LEX", a: "áreas de atuação", b: "contato", cap: "Autoridade que fecha clientes de alto valor", kind: "Site premium corporativo" },
-  { bg: "orange", eyebrow: "Lançamento de App", center: "FITPULSE", right: "BAIXAR", word: "PULSE", a: "funcionalidades", b: "baixar app", cap: "Página de lançamento que vira downloads", kind: "App landing page" },
-  { bg: "cream", eyebrow: "Barbearia Premium", center: "BARBEARIA FADE", right: "AGENDA", word: "FADE", a: "serviços", b: "agendar", cap: "Agendamento no automático, 24h", kind: "Site + agendamento" },
-  { bg: "dark", eyebrow: "Automação com IA", center: "WHATSAPP 24/7", right: "ATIVAR", word: "AUTO", a: "fluxos", b: "ativar IA", cap: "A IA que atende e vende sozinha", kind: "Automação sob medida" },
+  { bg: "cream", eyebrow: "Cl?nica / Sa?de", center: "SITE PROFISSIONAL", right: "CONTATO", word: "SA?DE", a: "servi?os", b: "agendar", cap: "Landing page para apresentar servi?os e facilitar contato", kind: "Exemplo de entrega" },
+  { bg: "dark", eyebrow: "Advocacia", center: "PRESEN?A DIGITAL", right: "WHATSAPP", word: "JUR?DICO", a: "?reas de atua??o", b: "contato", cap: "Site institucional para transmitir confian?a", kind: "Exemplo de entrega" },
+  { bg: "orange", eyebrow: "Sistema / App", center: "DEMONSTRA??O", right: "VER", word: "SISTEMA", a: "funcionalidades", b: "demonstra??o", cap: "Sistemas e produtos digitais sob medida", kind: "Exemplo de entrega" },
+  { bg: "cream", eyebrow: "Neg?cio local", center: "MAIS VISIBILIDADE", right: "OR?AMENTO", word: "LOCAL", a: "servi?os", b: "or?amento", cap: "Site para neg?cio local ser encontrado e contatado", kind: "Exemplo de entrega" },
+  { bg: "dark", eyebrow: "Automa??o com IA", center: "WHATSAPP 24/7", right: "ATIVAR", word: "AUTO", a: "fluxos", b: "ativar IA", cap: "Fluxos de atendimento com regras definidas por voc?", kind: "Exemplo de entrega" },
 ];
 
 export default function ShowcaseDeck() {

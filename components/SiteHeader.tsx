@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Logo from "./Logo";
 import { nav, whatsappHref } from "../app/content";
+import { trackWhatsAppClick } from "../lib/analytics";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="header-cta">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary" onClick={() => trackWhatsAppClick("header_cta", whatsappHref)}>
             Falar com especialista
           </a>
           <button

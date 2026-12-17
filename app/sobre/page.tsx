@@ -4,7 +4,6 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import Reveal from "../../components/Reveal";
 import Nexus from "../../components/Nexus";
-import WhatsAppLink from "../../components/WhatsAppLink";
 import { sobre, diferenciais, processo, whatsappHref, person } from "../content";
 
 export const metadata: Metadata = {

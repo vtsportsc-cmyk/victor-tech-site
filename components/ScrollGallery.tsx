@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { whatsappHref } from "../app/content";
-import { trackWhatsAppClick } from "../lib/analytics";
 
 type Item = {
   slug: string;
@@ -14,14 +12,10 @@ type Item = {
   metric: string;
   accent: string;
   caption?: string;
-  audience?: string;
-  problem?: string;
-  demonstrative?: boolean;
-  logo?: string;
 };
 
 // Galeria "pinned": o scroll vertical desliza os cards na horizontal,
-// com perspectiva 3D (card central reto, laterais inclinados).
+// com perspectiva 3D (card central reto, laterais inclinados). Estilo Launchpad.
 export default function ScrollGallery({ items }: { items: Item[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -54,12 +48,13 @@ export default function ScrollGallery({ items }: { items: Item[] }) {
       const x = -p * maxX;
       track.style.transform = `translate3d(${x}px,0,0)`;
 
+      // rotação/scale por card conforme a distância do centro da tela
       let best = 0, bestD = Infinity;
       cardRefs.current.forEach((c, i) => {
         if (!c) return;
         const r = c.getBoundingClientRect();
         const cx = r.left + r.width / 2;
-        const d = (cx - vw / 2) / (vw / 2);
+        const d = (cx - vw / 2) / (vw / 2); // -1 (esq) .. 0 (centro) .. 1 (dir)
         const ad = Math.abs(d);
         const rotY = Math.max(-30, Math.min(30, -d * 27));
         const scale = 1 - Math.min(0.24, ad * 0.17);
@@ -87,34 +82,24 @@ export default function ScrollGallery({ items }: { items: Item[] }) {
     };
   }, [items.length]);
 
-  const CardInner = ({ p }: { p: Item }) => (
-    <>
-      <div className="proj-top">
-        <span className="kind">{p.kind}</span>
-        <span className="metric">{p.demonstrative ? "Projeto demonstrativo" : p.metric}</span>
-      </div>
-      <div>
-        {p.logo && <img src={p.logo} alt={`Logo ${p.name}`} width={56} height={56} loading="lazy" decoding="async" style={{ width: 56, height: 56, borderRadius: 14, marginBottom: 14, border: "1px solid rgba(255,255,255,.12)" }} />}
-        <div className="giant">{p.name}</div>
-        {p.audience && <p style={{ marginBottom: 6, opacity: 0.82, fontSize: "0.92em" }}><strong>Pra quem:</strong> {p.audience}</p>}
-        <p>{p.problem || p.blurb}</p>
-      </div>
-      <div className="proj-foot">
-        <div className="tags">{p.tags.slice(0, 3).map((t) => <span key={t}>{t}</span>)}</div>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-          <Link href={`/projetos/${p.slug}`} className="arrow">Ver detalhes ?</Link>
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="arrow" onClick={() => trackWhatsAppClick(`portfolio_demo_${p.slug}`, whatsappHref)}>Quero uma demonstra??o ?</a>
-        </div>
-      </div>
-    </>
-  );
-
+  // Fallback estático (mobile / reduced-motion): grade vertical simples.
   if (!enabled) {
     return (
       <div className="deck">
         {items.map((p) => (
           <div key={p.slug} className={`proj ${p.accent}`}>
-            <CardInner p={p} />
+            <div className="proj-top">
+              <span className="kind">{p.kind}</span>
+              <span className="metric">{p.metric}</span>
+            </div>
+            <div>
+              <div className="giant">{p.name}</div>
+              <p>{p.blurb}</p>
+            </div>
+            <div className="proj-foot">
+              <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+              <Link href={`/projetos/${p.slug}`} className="arrow">Ver detalhes →</Link>
+            </div>
           </div>
         ))}
       </div>
@@ -129,7 +114,7 @@ export default function ScrollGallery({ items }: { items: Item[] }) {
   };
 
   return (
-    <div className="scroll-gallery" ref={wrapRef} style={{ height: `${120 + items.length * 45}vh` }}>
+    <div className="scroll-gallery" ref={wrapRef} style={{ height: `${120 + items.length * 70}vh` }}>
       <div className="sg-sticky">
         <div className="sg-track" ref={trackRef}>
           {items.map((p, i) => (
@@ -138,13 +123,24 @@ export default function ScrollGallery({ items }: { items: Item[] }) {
               className={`proj sg-card ${p.accent}`}
               ref={(el) => { cardRefs.current[i] = el; }}
             >
-              <CardInner p={p} />
+              <div className="proj-top">
+                <span className="kind">{p.kind}</span>
+                <span className="metric">{p.metric}</span>
+              </div>
+              <div>
+                <div className="giant">{p.name}</div>
+                <p>{p.blurb}</p>
+              </div>
+              <div className="proj-foot">
+                <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                <Link href={`/projetos/${p.slug}`} className="arrow">Ver detalhes →</Link>
+              </div>
             </div>
           ))}
         </div>
         <div className="sg-caption">
           <span className="sg-cap-title">{items[active]?.caption || items[active]?.name}</span>
-          <span className="sg-cap-sub">{items[active]?.kind}{items[active]?.demonstrative ? " ? Projeto demonstrativo" : ""}</span>
+          <span className="sg-cap-sub">{items[active]?.kind}</span>
         </div>
         <div className="sg-dots">
           <div className="sg-dots-pill">
@@ -152,7 +148,7 @@ export default function ScrollGallery({ items }: { items: Item[] }) {
               <span key={i} className={`sg-dot ${i === active ? "on" : ""}`} />
             ))}
           </div>
-          <button className="sg-next" onClick={goNext} aria-label="Pr?ximo projeto">?</button>
+          <button className="sg-next" onClick={goNext} aria-label="Próximo projeto">›</button>
         </div>
       </div>
     </div>

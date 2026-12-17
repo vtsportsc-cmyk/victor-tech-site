@@ -192,7 +192,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   box-shadow: 0 8px 22px -8px rgba(255,77,18,0.8);
 }
 
-/* badge de destaque flutuante */
+/* badge +320% flutuante */
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 30px;
   font-family: var(--font-ui); font-size: 0.82rem; color: var(--cyan);
@@ -667,41 +667,3 @@ input[type="range"] { min-width: 0; }
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
-
-/* ---------- cookie banner / LGPD ---------- */
-.cookie-banner {
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  z-index: 1200;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-.cookie-banner__inner {
-  pointer-events: auto;
-  width: min(920px, 100%);
-  background: rgba(18, 18, 20, 0.96);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 16px;
-  padding: 18px 20px;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-  backdrop-filter: blur(10px);
-}
-.cookie-banner__text { margin: 0 0 14px; color: var(--ink-dim); font-size: 0.95rem; line-height: 1.6; }
-.cookie-banner__link { color: var(--ink); text-decoration: underline; }
-.cookie-banner__actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.cookie-banner__status { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
-.footer-cookie-btn {
-  margin-top: 10px;
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--ink-dim);
-  font: inherit;
-  cursor: pointer;
-  text-align: left;
-  text-decoration: underline;
-}
-.footer-cookie-btn:hover { color: var(--ink); }

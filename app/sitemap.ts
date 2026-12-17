@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://victortech1.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/sobre", "/blog", "/politica-de-privacidade"].map((r) => ({
+  const pages = ["", "/sobre", "/blog"].map((r) => ({
     url: `${BASE}${r}`,
     lastModified: new Date("2026-10-15"),
     changeFrequency: "monthly" as const,

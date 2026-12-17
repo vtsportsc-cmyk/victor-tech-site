@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { revenueSim, person } from "../app/content";
-import { trackWhatsAppClick } from "../lib/analytics";
 
 const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });

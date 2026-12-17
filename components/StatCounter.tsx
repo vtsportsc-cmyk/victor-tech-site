@@ -2,27 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Props = {
-  n?: number;
+export default function StatCounter({
+  n,
+  prefix = "",
+  suffix = "",
+  label,
+}: {
+  n: number;
   prefix?: string;
   suffix?: string;
-  text?: string;
   label: string;
-};
-
-export default function StatCounter({ n, prefix = "", suffix = "", text, label }: Props) {
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(0);
-  const numeric = typeof n === "number";
-  const decimals = numeric && !Number.isInteger(n) ? 1 : 0;
+  const decimals = Number.isInteger(n) ? 0 : 1;
 
   useEffect(() => {
-    if (!numeric) return;
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setValue(n as number);
+      setValue(n);
       return;
     }
     const io = new IntersectionObserver(
@@ -35,7 +35,7 @@ export default function StatCounter({ n, prefix = "", suffix = "", text, label }
           if (!start) start = ts;
           const p = Math.min(1, (ts - start) / dur);
           const eased = 1 - Math.pow(1 - p, 3);
-          setValue(eased * (n as number));
+          setValue(eased * n);
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -44,20 +44,14 @@ export default function StatCounter({ n, prefix = "", suffix = "", text, label }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [n, numeric]);
+  }, [n]);
 
   return (
     <div className="stat" ref={ref}>
       <span className="stat-n">
-        {numeric ? (
-          <>
-            {prefix}
-            {value.toFixed(decimals)}
-            <span className="u">{suffix}</span>
-          </>
-        ) : (
-          <>{text}</>
-        )}
+        {prefix}
+        {value.toFixed(decimals)}
+        <span className="u">{suffix}</span>
       </span>
       <span className="stat-label">{label}</span>
     </div>

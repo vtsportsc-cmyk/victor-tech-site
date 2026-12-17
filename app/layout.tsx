@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Newsreader, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SmoothScroll from "../components/SmoothScroll";
-import AnalyticsGate from "../components/AnalyticsGate";
-import CookieConsent from "../components/CookieConsent";
 import { person } from "./content";
 
 // Equivalentes livres mais próximos das fontes da referência (Hotmart):
@@ -52,7 +51,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
       { url: "/img/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/img/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/img/favicon-48.png", sizes: "48x48", type: "image/png" },
@@ -109,8 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <SmoothScroll />
         {children}
-        <AnalyticsGate />
-        <CookieConsent />
+        <Analytics />
       </body>
     </html>
   );

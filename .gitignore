@@ -1,3 +1,13 @@
 ﻿.vercel
 .DS_Store
 Thumbs.db
+.vercel
+.env*
+_evidence/
+_e2.py
+_fix.py
+_chk.py
+_p.py
+_v.py
+_r.py
+_tmp_base.html
